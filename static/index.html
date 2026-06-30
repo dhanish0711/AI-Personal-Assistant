@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova AI - Personal Assistant Dashboard</title>
+    <meta name="description" content="A gorgeous, interactive dark-themed personal assistant web dashboard powered by Python.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app-container" class="dashboard-wrapper">
+        <!-- Background Decorative Glows -->
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        
+        <!-- Header -->
+        <header id="main-header" class="glass-panel header-panel">
+            <div class="logo-area">
+                <div class="nova-logo-glow"></div>
+                <div class="logo-text">
+                    <h1 id="app-title">NOVA</h1>
+                    <span id="app-status" class="status-tag"><span class="status-dot"></span> Online</span>
+                </div>
+            </div>
+            <div class="time-widget">
+                <div id="live-time" class="time-display">00:00:00 PM</div>
+                <div id="live-date" class="date-display">Tuesday, June 30, 2026</div>
+            </div>
+        </header>
+
+        <!-- Main Dashboard Content -->
+        <main id="dashboard-content" class="main-layout">
+            <!-- Left Side: Chat Interface -->
+            <section id="chat-section" class="glass-panel chat-container">
+                <div class="chat-header">
+                    <h2><i class="fa-solid fa-comments"></i> Conversation</h2>
+                    <span id="listening-indicator" class="listening-text"><span class="pulse-ring"></span> Nova is listening...</span>
+                </div>
+                
+                <div id="chat-history" class="chat-history-area">
+                    <div class="chat-bubble assistant">
+                        <div class="bubble-avatar"><i class="fa-solid fa-robot"></i></div>
+                        <div class="bubble-content">
+                            <p>Hello! I am Nova, your AI personal assistant. How can I help you today? You can type a command below or click the microphone to speak to me.</p>
+                            <span class="bubble-time">Just now</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-input-area">
+                    <button id="voice-trigger-btn" class="voice-btn" title="Speak to Nova">
+                        <i class="fa-solid fa-microphone"></i>
+                    </button>
+                    <input type="text" id="command-text-input" placeholder="Type a command (e.g. 'open notepad', 'solve 45 * 2')..." autocomplete="off">
+                    <button id="send-command-btn" class="send-btn" title="Send Command">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Right Side: Stats & Quick Actions -->
+            <div class="sidebar-layout">
+                <!-- System Resource Monitor -->
+                <section id="stats-section" class="glass-panel stats-container">
+                    <h3><i class="fa-solid fa-gauge-high"></i> System Monitor</h3>
+                    <div class="stats-grid">
+                        <!-- CPU Usage Widget -->
+                        <div id="cpu-widget" class="stat-card">
+                            <div class="stat-icon"><i class="fa-solid fa-microchip"></i></div>
+                            <div class="stat-info">
+                                <span class="stat-label">CPU Usage</span>
+                                <span id="cpu-val" class="stat-value">0%</span>
+                            </div>
+                            <div class="progress-bar-container">
+                                <div id="cpu-progress" class="progress-bar-fill" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <!-- RAM Usage Widget -->
+                        <div id="ram-widget" class="stat-card">
+                            <div class="stat-icon"><i class="fa-solid fa-memory"></i></div>
+                            <div class="stat-info">
+                                <span class="stat-label">RAM Usage</span>
+                                <span id="ram-val" class="stat-value">0%</span>
+                            </div>
+                            <div class="progress-bar-container">
+                                <div id="ram-progress" class="progress-bar-fill" style="width: 0%"></div>
+                            </div>
+                            <span id="ram-details" class="stat-subtext">0 GB / 0 GB</span>
+                        </div>
+
+                        <!-- Storage Widget -->
+                        <div id="disk-widget" class="stat-card">
+                            <div class="stat-icon"><i class="fa-solid fa-hard-drive"></i></div>
+                            <div class="stat-info">
+                                <span class="stat-label">Storage</span>
+                                <span id="disk-val" class="stat-value">0%</span>
+                            </div>
+                            <div class="progress-bar-container">
+                                <div id="disk-progress" class="progress-bar-fill" style="width: 0%"></div>
+                            </div>
+                            <span id="disk-details" class="stat-subtext">0 GB Free</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Quick Actions Grid -->
+                <section id="actions-section" class="glass-panel quick-actions-container">
+                    <h3><i class="fa-solid fa-bolt"></i> Quick Controls</h3>
+                    <div class="actions-grid">
+                        <button id="qa-notepad" class="action-btn" data-cmd="open notepad">
+                            <i class="fa-solid fa-file-signature"></i>
+                            <span>Notepad</span>
+                        </button>
+                        <button id="qa-calc" class="action-btn" data-cmd="open calculator">
+                            <i class="fa-solid fa-calculator"></i>
+                            <span>Calculator</span>
+                        </button>
+                        <button id="qa-paint" class="action-btn" data-cmd="open paint">
+                            <i class="fa-solid fa-palette"></i>
+                            <span>Paint</span>
+                        </button>
+                        <button id="qa-time" class="action-btn" data-cmd="what time is it">
+                            <i class="fa-solid fa-clock"></i>
+                            <span>Time</span>
+                        </button>
+                        <button id="qa-stats" class="action-btn" data-cmd="system status">
+                            <i class="fa-solid fa-server"></i>
+                            <span>Sys Stats</span>
+                        </button>
+                        <button id="qa-google" class="action-btn" data-cmd="open google">
+                            <i class="fa-brands fa-google"></i>
+                            <span>Google</span>
+                        </button>
+                        <button id="qa-youtube" class="action-btn" data-cmd="open youtube">
+                            <i class="fa-brands fa-youtube"></i>
+                            <span>YouTube</span>
+                        </button>
+                        <button id="qa-github" class="action-btn" data-cmd="open github">
+                            <i class="fa-brands fa-github"></i>
+                            <span>GitHub</span>
+                        </button>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
+
